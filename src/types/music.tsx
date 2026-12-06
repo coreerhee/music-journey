@@ -1,4 +1,4 @@
-type MinuteSecond = `${number}:${number}`;
+export type MinuteSecond = `${number}:${number}`;
 
 export interface MusicLocation {
     id: string;
@@ -22,8 +22,7 @@ export interface MusicLocation {
     description: string;
     reflection: string;
     musicUrl: string;
-    startTime: MinuteSecond;
-    endTime: MinuteSecond;
+    time: [MinuteSecond, ...MinuteSecond[]];
 
     references: Array<string>;
     order: number;

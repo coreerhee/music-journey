@@ -72,16 +72,16 @@ export default function MusicCard({location, onClose, inline = false, closeLabel
 
             <section>
                 <h3>감상 영상과 감상평</h3>
-                <p>
-                    주목할 구간: {location.startTime} ~ {location.endTime}
-                </p>
-                <a
-                    href={getListeningUrl(location)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    YouTube에서 영상 보기
-                </a>
+                <p>주목할 시점:</p>
+                <ul>
+                    {location.time.map((time, index) => (
+                        <li key={`${time}-${index}`}>
+                            <a href={getListeningUrl(location, time)} target="_blank" rel="noopener noreferrer">
+                                {time}부터 영상 보기
+                            </a>
+                        </li>
+                    ))}
+                </ul>
                 <h4>감상평</h4>
                 <p className="music-card-text">{location.reflection}</p>
             </section>
